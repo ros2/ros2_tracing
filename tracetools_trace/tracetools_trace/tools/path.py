@@ -40,7 +40,7 @@ def get_tracing_directory() -> str:
     Use $ROS_TRACE_DIR if ROS_TRACE_DIR is set and not empty.
     Otherwise, use $ROS_HOME/tracing, using ~/.ros for ROS_HOME if not set or if empty.
     It also expands '~' to the current user's home directory,
-    and normalizes the path, converting the path separator if necessary.
+    and absolutizes & normalizes the path, converting the path separator if necessary.
 
     :return: the path to the tracing directory
     """
@@ -50,4 +50,4 @@ def get_tracing_directory() -> str:
         if not trace_dir:
             trace_dir = os.path.join('~', '.ros')
         trace_dir = os.path.join(trace_dir, 'tracing')
-    return os.path.normpath(os.path.expanduser(trace_dir))
+    return os.path.abspath(os.path.expanduser(trace_dir))

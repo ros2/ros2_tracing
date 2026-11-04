@@ -68,4 +68,11 @@ def test_get_trace_directory():
     os.environ['ROS_HOME'] = '~/.fakeroshome'
     assert get_tracing_directory() == fake_ros_home_trace_dir
 
+    # Absolutizes relative path
+    cwd = pathlib.Path.cwd()
+    rel_ros_home = '.relroshome'
+    rel_ros_home_trace_dir = str(cwd / rel_ros_home / 'tracing')
+    os.environ['ROS_HOME'] = rel_ros_home
+    assert get_tracing_directory() == rel_ros_home_trace_dir
+
     os.environ.pop('ROS_HOME', None)
