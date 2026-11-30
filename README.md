@@ -212,11 +212,11 @@ Another option is to use the `Trace` action in a Python, XML, or YAML launch fil
 This way, tracing automatically starts when launching the launch file and ends when it exits or when terminated.
 
 ```
-$ ros2 launch tracetools_launch example.launch.py
+$ ros2 launch tracetools_launch_examples example.launch.py
 ```
 
 The `Trace` action will also set the `LD_PRELOAD` environment to preload [LTTng's userspace tracing helper(s)](https://lttng.org/docs/v2.14/#doc-prebuilt-ust-helpers) if the corresponding event(s) are enabled.
-For more information, see [this example launch file](./tracetools_launch/launch/example.launch.py) and the [`Trace` action](./tracetools_launch/tracetools_launch/action.py).
+For more information, see [this example launch file](./tracetools_launch_examples/launch/example.launch.py) and the [`Trace` action](./tracetools_launch/tracetools_launch/action.py).
 
 You must [install the kernel tracer](#building) if you want to enable [kernel](https://lttng.org/docs/v2.14/#doc-tracing-the-linux-kernel) events (`events_kernel` in Python, `events-kernel` in XML or YAML) or syscalls (`syscalls` in Python, XML, or YAML).
 If you have installed the kernel tracer, use kernel tracing, and still encounter an error here, make sure to [add your user to the `tracing` group](#tracing).
@@ -263,7 +263,7 @@ Set `snapshot_mode=True` in the `Trace` action to configure the tracing session 
 The session starts when launching the launch file and ends when it exits or when terminated.
 
 ```
-$ ros2 launch tracetools_launch example_snapshot_mode.launch.py
+$ ros2 launch tracetools_launch_examples example_snapshot_mode.launch.py
 ```
 
 Use `record_snapshot` to take a snapshot and write the trace data to disk, as stated earlier.
@@ -281,7 +281,7 @@ This allows starting to actively record trace data at any point without losing i
 Use the `Trace` action to start the initialization session in snapshot mode:
 
 ```
-$ ros2 launch tracetools_launch example_dual_session.launch.py
+$ ros2 launch tracetools_launch_examples example_dual_session.launch.py
 ```
 
 Then use the trace commands with `--dual-session` option to start and control the sessions.
@@ -367,6 +367,10 @@ See the [API documentation](https://docs.ros.org/en/rolling/p/tracetools/).
 ### tracetools_launch
 
 Package containing tools to enable tracing through launch files.
+
+### tracetools_launch_examples
+
+Package containing example launch files for `tracetools_launch`.
 
 ### tracetools_read
 

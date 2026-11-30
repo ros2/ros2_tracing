@@ -1,0 +1,5 @@
+<launch>
+  <trace session-name="my-snapshot-session" snapshot-mode="true" />
+  <node pkg="demo_nodes_cpp" exec="talker" output="screen" />
+  <node pkg="demo_nodes_cpp" exec="listener" output="screen" />
+</launch>

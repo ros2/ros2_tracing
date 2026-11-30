@@ -1,4 +1,4 @@
-# Copyright 2019 Robert Bosch GmbH
+# Copyright 2025 Deva Shravan
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -12,7 +12,12 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Example launch file for the Trace action."""
+"""
+Example launch file to pre-configure a dual tracing session.
+
+Use the ros2 trace commands with the --dual-session option and the
+same session name at runtime to start the tracing.
+"""
 
 import launch
 from launch_ros.actions import Node
@@ -22,16 +27,17 @@ from tracetools_launch.action import Trace
 def generate_launch_description():
     return launch.LaunchDescription([
         Trace(
-            session_name='my-tracing-session',
+            session_name='my-dual-session',
+            dual_session=True,
         ),
         Node(
-            package='test_tracetools',
-            executable='test_ping',
+            package='demo_nodes_cpp',
+            executable='talker',
             output='screen',
         ),
         Node(
-            package='test_tracetools',
-            executable='test_pong',
+            package='demo_nodes_cpp',
+            executable='listener',
             output='screen',
         ),
     ])

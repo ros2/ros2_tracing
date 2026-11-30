@@ -12,12 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""
-Example launch file to pre-configure a dual tracing session.
-
-Use the ros2 trace commands with the --dual-session option and the
-same session name at runtime to start the tracing.
-"""
+"""Example launch file to start a tracing session in snapshot mode."""
 
 import launch
 from launch_ros.actions import Node
@@ -27,17 +22,17 @@ from tracetools_launch.action import Trace
 def generate_launch_description():
     return launch.LaunchDescription([
         Trace(
-            session_name='my-dual-session',
-            dual_session=True,
+            session_name='my-snapshot-session',
+            snapshot_mode=True,
         ),
         Node(
-            package='test_tracetools',
-            executable='test_ping',
+            package='demo_nodes_cpp',
+            executable='talker',
             output='screen',
         ),
         Node(
-            package='test_tracetools',
-            executable='test_pong',
+            package='demo_nodes_cpp',
+            executable='listener',
             output='screen',
         ),
     ])

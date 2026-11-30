@@ -3,10 +3,10 @@ launch:
     session-name: my-dual-session
     dual-session: true
 - node:
-    pkg: test_tracetools
-    exec: test_ping
+    pkg: demo_nodes_cpp
+    exec: talker
     output: screen
 - node:
-    pkg: test_tracetools
-    exec: test_pong
+    pkg: demo_nodes_cpp
+    exec: listener
     output: screen
