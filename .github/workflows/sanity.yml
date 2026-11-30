@@ -31,7 +31,7 @@ jobs:
     - name: Install other dependencies
       run: |
         sudo apt update
-        sudo apt install -y -q ros-${{ matrix.distro }}-*tracetools* ros-${{ matrix.distro }}-demo-nodes-cpp babeltrace
+        sudo apt install -y -q ros-${{ matrix.distro }}-*tracetools* babeltrace
     - name: Make sure that tracing instrumentation is available
       run: |
         source /opt/ros/${{ matrix.distro }}/setup.bash

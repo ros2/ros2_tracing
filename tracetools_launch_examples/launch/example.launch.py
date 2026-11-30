@@ -25,13 +25,13 @@ def generate_launch_description():
             session_name='my-tracing-session',
         ),
         Node(
-            package='demo_nodes_cpp',
-            executable='talker',
+            package='tracetools_launch_examples',
+            executable='ping',
             output='screen',
         ),
         Node(
-            package='demo_nodes_cpp',
-            executable='listener',
+            package='tracetools_launch_examples',
+            executable='pong',
             output='screen',
         ),
     ])
