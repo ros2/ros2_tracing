@@ -31,13 +31,13 @@ def generate_launch_description():
             dual_session=True,
         ),
         Node(
-            package='test_tracetools',
-            executable='test_ping',
+            package='tracetools_launch_examples',
+            executable='ping',
             output='screen',
         ),
         Node(
-            package='test_tracetools',
-            executable='test_pong',
+            package='tracetools_launch_examples',
+            executable='pong',
             output='screen',
         ),
     ])

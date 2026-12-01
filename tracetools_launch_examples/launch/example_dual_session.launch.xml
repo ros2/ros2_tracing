@@ -1,0 +1,5 @@
+<launch>
+  <trace session-name="my-dual-session" dual-session="true" />
+  <node pkg="tracetools_launch_examples" exec="ping" output="screen" />
+  <node pkg="tracetools_launch_examples" exec="pong" output="screen" />
+</launch>

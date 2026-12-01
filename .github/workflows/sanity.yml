@@ -36,14 +36,15 @@ jobs:
       run: |
         source /opt/ros/${{ matrix.distro }}/setup.bash
         ros2 run tracetools status
-    - name: Build test_tracetools
+    - name: Build tracetools_launch_examples
       run: |
         source /opt/ros/${{ matrix.distro }}/setup.bash
-        colcon build --packages-select test_tracetools
+        colcon build --packages-select tracetools_launch_examples
     - name: Generate trace and make sure it is not empty
       run: |
         source install/setup.bash
-        ros2 launch tracetools_launch example.launch.py
+        # The example nodes run until interrupted, so stop the launch after a few seconds
+        timeout -s INT 10 ros2 launch tracetools_launch_examples example.launch.py || [ $? -eq 124 ]
         babeltrace ~/.ros/tracing/
     - name: Build tracetools without tracepoints
       run: |
@@ -78,7 +79,7 @@ jobs:
         rosdep update
         rosdep install -r --from-paths src --ignore-src -y --rosdistro ${{ matrix.distro }} --skip-keys "fastcdr rti-connext-dds-7.7.0 urdfdom_headers"
         sudo apt install -y -q babeltrace
-        colcon build --packages-up-to tracetools ros2run ros2launch demo_nodes_cpp tracetools_launch test_tracetools
+        colcon build --packages-up-to tracetools ros2run ros2launch demo_nodes_cpp tracetools_launch_examples
     - name: Make sure that tracing instrumentation is available
       run: |
         cd $GITHUB_WORKSPACE/ws
@@ -88,7 +89,8 @@ jobs:
       run: |
         cd $GITHUB_WORKSPACE/ws
         source install/setup.bash
-        ros2 launch tracetools_launch example.launch.py
+        # The example nodes run until interrupted, so stop the launch after a few seconds
+        timeout -s INT 10 ros2 launch tracetools_launch_examples example.launch.py || [ $? -eq 124 ]
         babeltrace ~/.ros/tracing/
     - name: Build tracetools without tracepoints
       run: |

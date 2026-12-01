@@ -61,6 +61,7 @@ jobs:
           test_tracetools_launch
           tracetools
           tracetools_launch
+          tracetools_launch_examples
           tracetools_read
           tracetools_test
           tracetools_trace
