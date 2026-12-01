@@ -24,6 +24,7 @@
   <exec_depend>launch_yaml</exec_depend>
   <exec_depend>tracetools_launch</exec_depend>
 
+  <test_depend>ament_cmake_mypy</test_depend>
   <test_depend>ament_lint_auto</test_depend>
   <test_depend>ament_lint_common</test_depend>
 
