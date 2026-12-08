@@ -2,6 +2,12 @@
 Changelog for package lttngpy
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+8.10.3 (2026-12-07)
+-------------------
+
+* Include granular ``rclcpp`` headers and clean up includes (`#263 <https://github.com/ros2/ros2_tracing/issues/263>`_) (`#280 <https://github.com/ros2/ros2_tracing/issues/280>`_)
+* Contributors: Alejandro Hernandez Cordero
+
 8.10.2 (2026-04-30)
 -------------------
 

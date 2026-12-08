@@ -2,6 +2,14 @@
 Changelog for package test_tracetools
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+8.10.3 (2026-12-07)
+-------------------
+
+* Fix race between ``test_ping`` and ``test_pong`` (`#278 <https://github.com/ros2/ros2_tracing/issues/278>`_) (`#279 <https://github.com/ros2/ros2_tracing/issues/279>`_)
+* Include granular ``rclcpp`` headers and clean up includes (`#263 <https://github.com/ros2/ros2_tracing/issues/263>`_) (`#280 <https://github.com/ros2/ros2_tracing/issues/280>`_)
+* Fix flaky message link tests (`#268 <https://github.com/ros2/ros2_tracing/issues/268>`_) (`#270 <https://github.com/ros2/ros2_tracing/issues/270>`_)
+* Contributors: Alejandro Hernandez Cordero, Chris Lalancette, Christophe Bedard
+
 8.10.2 (2026-04-30)
 -------------------
 * fix: Fixed compiation on MSVC 2022 (`#243 <https://github.com/ros2/ros2_tracing/issues/243>`_)

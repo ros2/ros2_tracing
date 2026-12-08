@@ -2,6 +2,14 @@
 Changelog for package test_ros2trace
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+8.10.3 (2026-12-07)
+-------------------
+
+* Skip post-clear snapshot check with LTTng 2.14.0-2.14.2 (`#283 <https://github.com/ros2/ros2_tracing/issues/283>`_) (`#291 <https://github.com/ros2/ros2_tracing/issues/291>`_)
+* Re-enable tracing tests after adding ``rmw`` isolation and race fixes (`#255 <https://github.com/ros2/ros2_tracing/issues/255>`_) (`#290 <https://github.com/ros2/ros2_tracing/issues/290>`_)
+* Use ``rmw`` isolation in ``test_ros2trace`` tests (`#253 <https://github.com/ros2/ros2_tracing/issues/253>`_) (`#254 <https://github.com/ros2/ros2_tracing/issues/254>`_)
+* Contributors: Christophe Bedard
+
 8.10.2 (2026-04-30)
 -------------------
 

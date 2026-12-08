@@ -2,6 +2,12 @@
 Changelog for package tracetools_test
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+8.10.3 (2026-12-07)
+-------------------
+
+* Add ``node_arguments`` and ``shutdown_on_exit`` parameters to fix flaky message link tests (`#268 <https://github.com/ros2/ros2_tracing/issues/268>`_) (`#270 <https://github.com/ros2/ros2_tracing/issues/270>`_)
+* Contributors: Christophe Bedard
+
 8.10.2 (2026-04-30)
 -------------------
 

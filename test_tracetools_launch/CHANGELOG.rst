@@ -2,6 +2,12 @@
 Changelog for package test_tracetools_launch
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+8.10.3 (2026-12-07)
+-------------------
+
+* Use ``rmw`` isolation in ``test_tracetools_launch`` tests (`#253 <https://github.com/ros2/ros2_tracing/issues/253>`_) (`#254 <https://github.com/ros2/ros2_tracing/issues/254>`_)
+* Contributors: Christophe Bedard
+
 8.10.2 (2026-04-30)
 -------------------
 

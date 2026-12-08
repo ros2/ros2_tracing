@@ -2,6 +2,12 @@
 Changelog for package tracetools_launch
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+8.10.3 (2026-12-07)
+-------------------
+
+* Bump LTTng version to v2.14 in documentation links (`#271 <https://github.com/ros2/ros2_tracing/issues/271>`_) (`#272 <https://github.com/ros2/ros2_tracing/issues/272>`_)
+* Contributors: Christophe Bedard
+
 8.10.2 (2026-04-30)
 -------------------
 
