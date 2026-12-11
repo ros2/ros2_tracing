@@ -2,6 +2,19 @@
 Changelog for package tracetools_trace
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Add missing exec_depend on python3-packaging to tracetools_trace (`#285 <https://github.com/ros2/ros2_tracing/issues/285>`_)
+  Resolves `#282 <https://github.com/ros2/ros2_tracing/issues/282>`_
+* Add a pytest timeout to the ros2_tracing Python packages. (`#277 <https://github.com/ros2/ros2_tracing/issues/277>`_)
+  Without a timeout, a hung test (such as test_tracetools_launch on
+  nightly_linux-aarch64_release `#3745 <https://github.com/ros2/ros2_tracing/issues/3745>`_) blocks the CI job until the
+  overall 10 hour build timeout.  Add a 900 second per-test timeout to
+  the shared pytest.ini, matching launch, launch_ros, and sros2, and add
+  python3-pytest-timeout as a test_depend of each package using it.
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* Contributors: Chris Lalancette, Christophe Bedard
+
 9.0.1 (2026-11-03)
 ------------------
 * Bump LTTng version to v2.14 in links (`#271 <https://github.com/ros2/ros2_tracing/issues/271>`_)

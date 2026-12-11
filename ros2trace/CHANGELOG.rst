@@ -2,6 +2,17 @@
 Changelog for package ros2trace
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Add a pytest timeout to the ros2_tracing Python packages. (`#277 <https://github.com/ros2/ros2_tracing/issues/277>`_)
+  Without a timeout, a hung test (such as test_tracetools_launch on
+  nightly_linux-aarch64_release `#3745 <https://github.com/ros2/ros2_tracing/issues/3745>`_) blocks the CI job until the
+  overall 10 hour build timeout.  Add a 900 second per-test timeout to
+  the shared pytest.ini, matching launch, launch_ros, and sros2, and add
+  python3-pytest-timeout as a test_depend of each package using it.
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* Contributors: Chris Lalancette
+
 9.0.1 (2026-11-03)
 ------------------
 * Use the SPDX identifier Apache-2.0 in license declarations (`#265 <https://github.com/ros2/ros2_tracing/issues/265>`_)

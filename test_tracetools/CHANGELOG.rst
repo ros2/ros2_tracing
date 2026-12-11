@@ -2,6 +2,50 @@
 Changelog for package test_tracetools
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Fix a race between test_ping and test_pong. (`#278 <https://github.com/ros2/ros2_tracing/issues/278>`_)
+  * Fix a race between test_ping and test_pong.
+  By default, test_ping publishes a single transient_local ping and waits
+  for a pong, and test_pong replies once and exits.  The pong publisher
+  is volatile, so if test_ping's subscription has not been matched yet
+  when test_pong replies, or if test_pong exits before the reply is
+  delivered, test_ping waits forever.  Anything that launches the nodes
+  in their default mode then hangs, which was seen with
+  test_tracetools_launch on nightly_linux-aarch64_release `#3745 <https://github.com/ros2/ros2_tracing/issues/3745>`_.
+  Make test_pong wait until test_ping's subscription is matched before
+  replying, and then stay alive until test_ping has gone away.  This
+  keeps the exchange to exactly one message in each direction.
+  So that neither node can wait forever if something still goes wrong,
+  bound test_pong's wait for a match to 10 seconds, and in the default
+  mode, give each node 30 seconds to finish the exchange.  Either way,
+  the node logs an error and exits with a non-zero exit code.
+  Since test_pong now keeps spinning after replying, some middlewares
+  report an rmw_take that does not take anything (e.g., when the
+  publisher goes away), so only consider takes that actually took a
+  message in test_pub_sub.
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+  * Only wait for the pong subscription match in the default mode.
+  In do_more mode, nothing ends the run except launch, so giving up
+  after MATCH_TIMEOUT only turns a slow match into a failure, leaving
+  nodes like test_message_link_partial_sync waiting for a /pong until the
+  test times out.  A lost reply also does not matter in that mode, since
+  the next ping triggers another one.  So skip the wait entirely in
+  do_more mode, which keeps it behaving as it did before.
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+  * Apply the ping/pong race fix to test_generic_ping and test_generic_pong.
+  test_generic_ping and test_generic_pong use the same one-shot exchange
+  as test_ping and test_pong, so they have the same race.  Apply the same
+  fix: in the default mode, test_generic_pong waits until
+  test_generic_ping's subscription is matched before replying and stays
+  alive until test_generic_ping has gone away, and both nodes give up
+  with an error after a deadline.  As with test_pong, do_more mode is
+  unchanged.
+  Also only consider rmw_take events that actually took a message in
+  test_generic_pub_sub, as in test_pub_sub.
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* Contributors: Chris Lalancette
+
 9.0.1 (2026-11-03)
 ------------------
 * Fix flaky message link tests (`#268 <https://github.com/ros2/ros2_tracing/issues/268>`_)

@@ -2,6 +2,38 @@
 Changelog for package test_ros2trace
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Skip test_ros2trace's post-clear snapshot check with LTTng 2.14.0-2.14.2 (`#283 <https://github.com/ros2/ros2_tracing/issues/283>`_)
+  With lttng-tools 2.14.0 to 2.14.2, recording a snapshot right after
+  clearing a stopped snapshot session fails with "Snapshot record failed",
+  since the consumer daemon no longer flushes an empty packet into the
+  buffer before taking the snapshot. This was introduced by
+  https://github.com/lttng/lttng-tools/commit/3b2a7c81a0db4006478819d65ebcce390a6afb7b
+  and fixed in lttng-tools 2.14.3 by
+  https://github.com/lttng/lttng-tools/commit/46c72156526a1c5e279d0dbdfac59a91dd9ced10.
+  2.15.0 and later also have the fix. Ubuntu 26.04 has lttng-tools 2.14.1.
+  `ros2 trace record_snapshot` clears the session after recording the
+  snapshot, so the second `record_snapshot` in
+  test_snapshot_start_pause_resume_stop fails with those versions. Skip
+  that check if the lttng-ctl version is in that range. Also add the
+  `python3-packaging` test dependency, since the test now uses it
+  directly.
+* Revert "Skip test_ros2trace's tracing tests for now (`#218 <https://github.com/ros2/ros2_tracing/issues/218>`_)" (`#255 <https://github.com/ros2/ros2_tracing/issues/255>`_)
+  The issue in `#166 <https://github.com/ros2/ros2_tracing/issues/166>`_ is similar to `#252 <https://github.com/ros2/ros2_tracing/issues/252>`_, which was seemingly fixed by using
+  `rmw` isolation in lauch tests: `#253 <https://github.com/ros2/ros2_tracing/issues/253>`_. That PR also added `rmw` isolation
+  to the tests mentioned in `#166 <https://github.com/ros2/ros2_tracing/issues/166>`_. Also, `#278 <https://github.com/ros2/ros2_tracing/issues/278>`_ fixed a race. Therefore, I'm
+  reverting `#218 <https://github.com/ros2/ros2_tracing/issues/218>`_ to start running the tests again and see if they're still
+  hanging.
+* Add a pytest timeout to the ros2_tracing Python packages. (`#277 <https://github.com/ros2/ros2_tracing/issues/277>`_)
+  Without a timeout, a hung test (such as test_tracetools_launch on
+  nightly_linux-aarch64_release `#3745 <https://github.com/ros2/ros2_tracing/issues/3745>`_) blocks the CI job until the
+  overall 10 hour build timeout.  Add a 900 second per-test timeout to
+  the shared pytest.ini, matching launch, launch_ros, and sros2, and add
+  python3-pytest-timeout as a test_depend of each package using it.
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* Contributors: Chris Lalancette, Christophe Bedard
+
 9.0.1 (2026-11-03)
 ------------------
 * Use the SPDX identifier Apache-2.0 in license declarations (`#265 <https://github.com/ros2/ros2_tracing/issues/265>`_)

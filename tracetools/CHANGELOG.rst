@@ -2,6 +2,9 @@
 Changelog for package tracetools
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+
 9.0.1 (2026-11-03)
 ------------------
 * Remove custom ament_cppcheck usage. (`#273 <https://github.com/ros2/ros2_tracing/issues/273>`_)
