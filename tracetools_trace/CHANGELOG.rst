@@ -2,8 +2,8 @@
 Changelog for package tracetools_trace
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+9.1.0 (2026-12-11)
+------------------
 * Add missing exec_depend on python3-packaging to tracetools_trace (`#285 <https://github.com/ros2/ros2_tracing/issues/285>`_)
   Resolves `#282 <https://github.com/ros2/ros2_tracing/issues/282>`_
 * Add a pytest timeout to the ros2_tracing Python packages. (`#277 <https://github.com/ros2/ros2_tracing/issues/277>`_)

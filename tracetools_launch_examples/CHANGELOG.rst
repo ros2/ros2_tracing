@@ -2,8 +2,8 @@
 Changelog for package tracetools_launch_examples
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+9.1.0 (2026-12-11)
+------------------
 * Split tracetools_launch examples into a separate package (`#293 <https://github.com/ros2/ros2_tracing/issues/293>`_)
   * Add missing launch_xml and launch_yaml dependencies to tracetools_launch
   tracetools_launch installs example launch files in the XML and YAML

@@ -2,8 +2,8 @@
 Changelog for package test_tracetools
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+9.1.0 (2026-12-11)
+------------------
 * Fix a race between test_ping and test_pong. (`#278 <https://github.com/ros2/ros2_tracing/issues/278>`_)
   * Fix a race between test_ping and test_pong.
   By default, test_ping publishes a single transient_local ping and waits

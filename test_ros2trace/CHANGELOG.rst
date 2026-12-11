@@ -2,8 +2,8 @@
 Changelog for package test_ros2trace
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+9.1.0 (2026-12-11)
+------------------
 * Skip test_ros2trace's post-clear snapshot check with LTTng 2.14.0-2.14.2 (`#283 <https://github.com/ros2/ros2_tracing/issues/283>`_)
   With lttng-tools 2.14.0 to 2.14.2, recording a snapshot right after
   clearing a stopped snapshot session fails with "Snapshot record failed",

@@ -2,8 +2,8 @@
 Changelog for package tracetools_launch
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+9.1.0 (2026-12-11)
+------------------
 * Fix tracetools_launch docs generation hanging (`#296 <https://github.com/ros2/ros2_tracing/issues/296>`_)
 * Split tracetools_launch examples into a separate package (`#293 <https://github.com/ros2/ros2_tracing/issues/293>`_)
   * Add missing launch_xml and launch_yaml dependencies to tracetools_launch
