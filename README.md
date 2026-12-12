@@ -64,6 +64,7 @@ Finally, check out the following presentations:
 
 ## Tutorials & demos
 
+* [Capture initialization and runtime events with dual-session tracing](./doc/dual_session_tutorial.md)
 * ROS 2 documentation:
     * [Building ROS 2 with tracing](https://docs.ros.org/en/rolling/Developer-Tools/Debugging/Building-ROS-2-with-Tracing.html)
     * [How to use `ros2_tracing` to trace and analyze an application](https://docs.ros.org/en/rolling/Developer-Tools/Introspection-and-analysis/Tracing/ROS2-Tracing-Trace-and-Analyze.html)
