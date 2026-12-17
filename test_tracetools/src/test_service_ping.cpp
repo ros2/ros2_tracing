@@ -24,6 +24,13 @@
 #include "std_srvs/srv/empty.hpp"
 #include "test_tracetools/mark_process.hpp"
 
+using namespace std::chrono_literals;
+
+// Give up and exit with an error if the service isn't available by then
+#define SERVICE_TIMEOUT 10s
+// Give up and exit with an error if no response is received by then
+#define RESPONSE_TIMEOUT 30s
+
 int main(int argc, char * argv[])
 {
   test_tracetools::mark_trace_test_process();
@@ -34,18 +41,19 @@ int main(int argc, char * argv[])
 
   auto client = node->create_client<std_srvs::srv::Empty>("ping");
   RCLCPP_INFO(node->get_logger(), "waiting for service");
-  while (!client->wait_for_service(std::chrono::seconds(10))) {
-    if (!rclcpp::ok()) {
-      return 1;
-    }
+  if (!client->wait_for_service(SERVICE_TIMEOUT)) {
+    RCLCPP_ERROR(node->get_logger(), "timed out waiting for service");
+    return 1;
   }
 
   auto request = std::make_shared<std_srvs::srv::Empty::Request>();
   auto result_future = client->async_send_request(request);
   RCLCPP_INFO(node->get_logger(), "sent request");
-  if (rclcpp::spin_until_future_complete(node, result_future) !=
-    rclcpp::FutureReturnCode::SUCCESS)
-  {
+  const auto ret = rclcpp::spin_until_future_complete(node, result_future, RESPONSE_TIMEOUT);
+  if (ret != rclcpp::FutureReturnCode::SUCCESS) {
+    if (ret == rclcpp::FutureReturnCode::TIMEOUT) {
+      RCLCPP_ERROR(node->get_logger(), "timed out waiting for a response");
+    }
     client->remove_pending_request(result_future);
     return 1;
   }
