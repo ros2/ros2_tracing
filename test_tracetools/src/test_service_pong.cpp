@@ -12,9 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include <chrono>
+#include <future>
 #include <memory>
+#include <thread>
 
 #include "rclcpp/executors/single_threaded_executor.hpp"
+#include "rclcpp/future_return_code.hpp"
 #include "rclcpp/logging.hpp"
 #include "rclcpp/node.hpp"
 #include "rclcpp/service.hpp"
@@ -22,6 +26,13 @@
 #include "rmw/types.h"
 #include "std_srvs/srv/empty.hpp"
 #include "test_tracetools/mark_process.hpp"
+
+using namespace std::chrono_literals;
+
+// Give up and exit with an error if the request hasn't been handled by then
+#define EXCHANGE_TIMEOUT 30s
+// Give up and exit with an error if test_service_ping hasn't gone away by then
+#define CLIENT_GONE_TIMEOUT 10s
 
 int main(int argc, char * argv[])
 {
@@ -31,6 +42,7 @@ int main(int argc, char * argv[])
 
   rclcpp::executors::SingleThreadedExecutor exec;
   auto node = rclcpp::Node::make_shared("test_service_pong");
+  std::promise<void> responded;
 
   auto client = node->create_service<std_srvs::srv::Empty>(
     "ping",
@@ -42,12 +54,33 @@ int main(int argc, char * argv[])
       std_srvs::srv::Empty::Response response;
       service->send_response(*request_header, response);
       RCLCPP_INFO(node->get_logger(), "sent response");
-      // Stop executor after this callback is done
-      exec.cancel();
+      // Stop spinning after this callback is done
+      responded.set_value();
     });
 
   exec.add_node(node);
-  exec.spin();
+  const auto spin_ret = exec.spin_until_future_complete(responded.get_future(), EXCHANGE_TIMEOUT);
+  if (spin_ret != rclcpp::FutureReturnCode::SUCCESS) {
+    if (spin_ret == rclcpp::FutureReturnCode::TIMEOUT) {
+      RCLCPP_ERROR(node->get_logger(), "timed out waiting for a request");
+    }
+    rclcpp::shutdown();
+    return 1;
+  }
+
+  // Deleting the service right after sending the response may drop the response before the
+  // client receives it. The client exits once it gets the response, so wait for it to go away.
+  int ret = 0;
+  const auto deadline = std::chrono::steady_clock::now() + CLIENT_GONE_TIMEOUT;
+  while (rclcpp::ok() && node->count_clients("ping") > 0) {
+    if (std::chrono::steady_clock::now() >= deadline) {
+      RCLCPP_ERROR(node->get_logger(), "timed out waiting for test_service_ping to go away");
+      ret = 1;
+      break;
+    }
+    std::this_thread::sleep_for(10ms);
+  }
+
   rclcpp::shutdown();
-  return 0;
+  return ret;
 }
