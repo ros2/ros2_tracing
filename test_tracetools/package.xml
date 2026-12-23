@@ -45,6 +45,7 @@
   <test_depend>std_srvs</test_depend>
   <test_depend>tracetools</test_depend>
   <test_depend>tracetools_test</test_depend>
+  <test_depend>tracetools_trace</test_depend>
 
   <export>
     <build_type>ament_cmake</build_type>
