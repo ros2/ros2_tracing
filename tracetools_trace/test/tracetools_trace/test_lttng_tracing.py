@@ -165,3 +165,43 @@ class TestLttngTracing(unittest.TestCase):
         ):
             with self.assertRaises(RuntimeError):
                 setup(session_name='test-session', base_path='/tmp')
+
+    def test_setup_relative_and_tilde_base_path(self):
+        from tracetools_trace.tools.lttng_impl import setup
+        expected_rel_path = os.path.join(os.getcwd(), 'reldir', 'test-session')
+        expected_tilde_path = os.path.join(
+            os.path.expanduser('~'), 'tracedir', 'test-session'
+        )
+        for base_path, expected_path in [
+            ('reldir/', expected_rel_path),
+            ('~/tracedir', expected_tilde_path),
+        ]:
+            with (
+                mock.patch(
+                    'tracetools_trace.tools.lttng_impl.is_session_daemon_not_alive',
+                    return_value=False,
+                ),
+                mock.patch(
+                    'tracetools_trace.tools.lttng_impl.is_session_daemon_unreachable',
+                    return_value=False,
+                ),
+                mock.patch(
+                    'tracetools_trace.tools.lttng_impl.is_kernel_tracer_available',
+                    return_value=True,
+                ),
+                mock.patch(
+                    'tracetools_trace.tools.lttng_impl._create_session',
+                ) as mock_create_session,
+                mock.patch('tracetools_trace.tools.lttng_impl._enable_channel'),
+                mock.patch('tracetools_trace.tools.lttng_impl._enable_events'),
+                mock.patch('tracetools_trace.tools.lttng_impl._add_contexts'),
+            ):
+                result = setup(
+                    session_name='test-session',
+                    base_path=base_path,
+                )
+                self.assertEqual(expected_path, result)
+                mock_create_session.assert_called_once_with(
+                    session_name='test-session',
+                    full_path=expected_path,
+                )

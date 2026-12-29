@@ -249,6 +249,7 @@ def setup(
     if not session_name:
         raise RuntimeError('empty session name')
     # Resolve full tracing directory path
+    base_path = os.path.abspath(os.path.expanduser(base_path))
     if snapshot_mode and dual_session:
         full_path = os.path.join(
             base_path,
