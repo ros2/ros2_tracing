@@ -81,6 +81,8 @@ def _resolve_session_path(
 ) -> Tuple[str, str]:
     if not base_path:
         base_path = path.get_tracing_directory()
+    else:
+        base_path = os.path.abspath(os.path.expanduser(base_path))
     full_session_path = os.path.join(base_path, session_name)
     print(f'writing tracing session to: {full_session_path}')
     return base_path, full_session_path
@@ -93,6 +95,8 @@ def _resolve_runtime_session_path(
 ) -> Tuple[str, str]:
     if not base_path:
         base_path = path.get_tracing_directory()
+    else:
+        base_path = os.path.abspath(os.path.expanduser(base_path))
     full_session_path = os.path.join(base_path, session_name, 'runtime')
     print(f'writing runtime tracing session to: {full_session_path}')
     return base_path, full_session_path
@@ -105,6 +109,8 @@ def _display_snapshot_session_path(
 ) -> None:
     if not base_path:
         base_path = path.get_tracing_directory()
+    else:
+        base_path = os.path.abspath(os.path.expanduser(base_path))
     full_session_path = os.path.join(base_path, session_name, 'snapshot')
     print(f'writing snapshot tracing session to: {full_session_path}')
 

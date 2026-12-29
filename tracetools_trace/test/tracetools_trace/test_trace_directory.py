@@ -18,6 +18,9 @@ import os
 import pathlib
 
 from tracetools_trace.tools.path import get_tracing_directory
+from tracetools_trace.trace import _display_snapshot_session_path
+from tracetools_trace.trace import _resolve_runtime_session_path
+from tracetools_trace.trace import _resolve_session_path
 
 
 def test_get_trace_directory():
@@ -48,6 +51,9 @@ def test_get_trace_directory():
     # Make sure '~' is expanded to the home directory
     os.environ['ROS_TRACE_DIR'] = '~/tracedir'
     assert get_tracing_directory() == str(home / 'tracedir')
+    # Make sure relative paths are resolved against the current working directory
+    os.environ['ROS_TRACE_DIR'] = 'reldir/'
+    assert get_tracing_directory() == os.path.join(os.getcwd(), 'reldir')
 
     os.environ.pop('ROS_TRACE_DIR', None)
 
@@ -67,5 +73,42 @@ def test_get_trace_directory():
     # Make sure '~' is expanded to the home directory
     os.environ['ROS_HOME'] = '~/.fakeroshome'
     assert get_tracing_directory() == fake_ros_home_trace_dir
+    # Make sure relative paths are resolved against the current working directory
+    os.environ['ROS_HOME'] = 'reldir/'
+    assert get_tracing_directory() == os.path.join(os.getcwd(), 'reldir', 'tracing')
 
     os.environ.pop('ROS_HOME', None)
+
+
+def test_resolve_session_path_relative_and_tilde(capsys):
+    home = str(pathlib.Path.home())
+    rel_base = 'reldir/'
+    expected_rel_base = os.path.join(os.getcwd(), 'reldir')
+
+    base_path, full_path = _resolve_session_path(
+        session_name='my-session',
+        base_path=rel_base,
+    )
+    assert base_path == expected_rel_base
+    assert full_path == os.path.join(expected_rel_base, 'my-session')
+
+    base_path, full_path = _resolve_runtime_session_path(
+        session_name='my-session',
+        base_path=rel_base,
+    )
+    assert base_path == expected_rel_base
+    assert full_path == os.path.join(expected_rel_base, 'my-session', 'runtime')
+
+    _display_snapshot_session_path(
+        session_name='my-session',
+        base_path=rel_base,
+    )
+    captured = capsys.readouterr()
+    assert os.path.join(expected_rel_base, 'my-session', 'snapshot') in captured.out
+
+    base_path, full_path = _resolve_session_path(
+        session_name='my-session',
+        base_path='~/tracedir',
+    )
+    assert base_path == os.path.join(home, 'tracedir')
+    assert full_path == os.path.join(home, 'tracedir', 'my-session')
