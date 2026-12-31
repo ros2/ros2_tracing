@@ -259,6 +259,7 @@ if(BUILD_TESTING)
     set(_test_tracetools_rmw_implementations
       rmw_connextdds
       rmw_cyclonedds_cpp
+      rmw_fastdds_cpp
       rmw_fastrtps_cpp
       rmw_zenoh_cpp
     )
